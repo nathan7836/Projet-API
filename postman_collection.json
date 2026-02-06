@@ -1,0 +1,367 @@
+{
+    "info": {
+        "_postman_id": "b8a8d8e8-1234-5678-9abc-def123456789",
+        "name": "My Social Network API",
+        "description": "API collection for the Social Network project.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Users",
+            "item": [
+                {
+                    "name": "Get All Users",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/users",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "users"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Create User",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"email\": \"john.doe@example.com\",\n    \"firstName\": \"John\",\n    \"lastName\": \"Doe\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/users",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "users"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get User by ID",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/users/:id",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "users",
+                                ":id"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "id",
+                                    "value": "USER_ID_HERE"
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Groups",
+            "item": [
+                {
+                    "name": "Get All Groups",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/groups",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "groups"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Create Group",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"name\": \"Developers Group\",\n    \"description\": \"A group for devs\",\n    \"type\": \"public\",\n    \"admins\": [\"USER_ID\"],\n    \"members\": [\"USER_ID\"]\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/groups",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "groups"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Events",
+            "item": [
+                {
+                    "name": "Get All Events",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/events",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "events"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Create Event",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"name\": \"Launch Party\",\n    \"startDate\": \"2024-12-31T20:00:00.000Z\",\n    \"endDate\": \"2025-01-01T02:00:00.000Z\",\n    \"location\": \"Paris\",\n    \"group\": \"GROUP_ID_OPTIONAL\",\n    \"organizers\": [\"USER_ID\"]\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/events",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "events"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Threads",
+            "item": [
+                {
+                    "name": "Get Threads (Filter by Event)",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/threads?event=EVENT_ID",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "threads"
+                            ],
+                            "query": [
+                                {
+                                    "key": "event",
+                                    "value": "EVENT_ID"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Create Thread",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"event\": \"EVENT_ID\",\n    \"messages\": [{\n        \"sender\": \"USER_ID\",\n        \"content\": \"First message!\"\n    }]\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/threads",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "threads"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Add Message to Thread",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"sender\": \"USER_ID\",\n    \"content\": \"Reply message\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/threads/:id/messages",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "threads",
+                                ":id",
+                                "messages"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "id",
+                                    "value": "THREAD_ID"
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Bonus: Shopping List",
+            "item": [
+                {
+                    "name": "Get Shopping Items",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/shopping?event=EVENT_ID",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "shopping"
+                            ],
+                            "query": [
+                                {
+                                    "key": "event",
+                                    "value": "EVENT_ID"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Add Item",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"event\": \"EVENT_ID\",\n    \"user\": \"USER_ID\",\n    \"name\": \"Soda\",\n    \"quantity\": 6,\n    \"arrivalTime\": \"19:00\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/shopping",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "shopping"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Bonus: Carpooling",
+            "item": [
+                {
+                    "name": "Get Carpools",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/carpools?event=EVENT_ID",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "carpools"
+                            ],
+                            "query": [
+                                {
+                                    "key": "event",
+                                    "value": "EVENT_ID"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Propose Ride",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"event\": \"EVENT_ID\",\n    \"driver\": \"USER_ID\",\n    \"departureLocation\": \"Lyon\",\n    \"departureTime\": \"2024-12-31T10:00:00.000Z\",\n    \"price\": 20,\n    \"seatsAvailable\": 3,\n    \"maxDetourTime\": \"15min\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/carpools",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "carpools"
+                            ]
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://localhost:5001/api",
+            "type": "string"
+        }
+    ]
+}
